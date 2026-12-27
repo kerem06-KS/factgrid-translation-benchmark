@@ -1,0 +1,18 @@
+# Main environment (.venv). COMET has its own: requirements-comet.txt.
+pandas==3.0.6
+numpy==2.5.4
+torch==2.14.1
+transformers==5.20.2
+# Tokenizer libraries the models need at runtime, never imported by our code:
+# sentencepiece for the Marian (Helsinki), NLLB and MADLAD tokenizers;
+# sacremoses for the Marian tokenizer's punctuation normalization (without it
+# transformers only warns and skips that step, which can change translations).
+sentencepiece==0.2.2
+sacremoses==0.2.0
+sentence-transformers==6.2.0
+sacrebleu==2.6.0
+tqdm==4.67.1
+matplotlib==3.10.7
+# Google baseline only (official Cloud Translation API, src/run_google_eval.py)
+requests==2.34.2
+python-dotenv==1.1.1
